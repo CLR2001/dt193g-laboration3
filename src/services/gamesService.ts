@@ -41,7 +41,35 @@ export const gamesService = {
       method: 'GET',
     }),
 
-  create: (input: NewGameInput) => {},
+  create: (input: NewGameInput) => {
+    if (!input.title) {
+      throw new Error('Titel får inte vara tom.')
+    }
+
+    if (!input.developer) {
+      throw new Error('Utvecklare får inte vara tom.')
+    }
+
+    if (!Number.isInteger(input.release_year) || input.release_year < 1950 || input.release_year > 2100) {
+      throw new Error('Ogiltigt utgivningsår.')
+    }
+
+    const payload: NewGameInput = {
+      title: input.title,
+      developer: input.developer,
+      release_year: input.release_year,
+      available_pc: Boolean(input.available_pc),
+      available_xbox: Boolean(input.available_xbox),
+      available_ps: Boolean(input.available_ps),
+      available_nintendo: Boolean(input.available_nintendo),
+    }
+
+    return request<Game>('/games', {
+      headers: { 'Content-Type': 'application/json' },
+      method: 'POST',
+      body: JSON.stringify(payload),
+    })
+  },
 
   delete: (id: string) => {
     if (!id.trim()) {

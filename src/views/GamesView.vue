@@ -1,30 +1,71 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
+import { gamesService, type Game, type NewGameInput } from '@/services/gamesService'
 import ContentCard from '@/components/ContentCard.vue'
-import { gamesService, type Game } from '@/services/gamesService'
+import GameForm from '@/components/GameForm.vue'
 
 const games = ref<Game[]>([])
 const isLoading = ref(false)
 const errorMessage = ref<string | null>(null)
 
+const form = ref<NewGameInput>({
+  title: '',
+  developer: '',
+  release_year: new Date().getFullYear(),
+  available_pc: false,
+  available_xbox: false,
+  available_ps: false,
+  available_nintendo: false,
+})
+
+function scrollToTop() {
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth',
+  })
+}
+
 async function loadGames() {
   isLoading.value = true
+  errorMessage.value = null
   try {
     const response = await gamesService.getAll()
     games.value = response.data ?? []
   } catch (error) {
-    errorMessage.value = error instanceof Error ? error.message : 'Could not fetch game'
+    errorMessage.value = error instanceof Error ? error.message : 'Kunde inte hämta spelen'
+    scrollToTop()
   } finally {
     isLoading.value = false
   }
 }
 
+async function createGame(payload: NewGameInput) {
+  errorMessage.value = null
+
+  if (!payload.title || !payload.developer) {
+    errorMessage.value = 'Titel och utvecklare måste fyllas i.'
+    scrollToTop()
+    return
+  }
+
+  try {
+    await gamesService.create(payload)
+    scrollToTop()
+    await loadGames()
+  } catch (error) {
+    errorMessage.value = 'Kunde inte spara spelet'
+    scrollToTop()
+  }
+}
+
 async function deleteGame(id: string) {
+  errorMessage.value = null
   try {
     await gamesService.delete(id)
     await loadGames()
   } catch (error) {
-    errorMessage.value = error instanceof Error ? error.message : 'Could not delete game'
+    errorMessage.value = error instanceof Error ? error.message : 'Kunde inte radera spelet'
+    scrollToTop()
   }
 }
 
@@ -42,7 +83,7 @@ onMounted(loadGames)
 
     <div
       v-else-if="errorMessage"
-      class="my-10 rounded-xl border border-rose-500/30 bg-rose-500/10 p-4 text-center text-sm text-rose-200"
+      class="my-2 rounded-xl border border-rose-500/30 bg-rose-500/10 p-4 text-center text-sm text-rose-200"
     >
       {{ errorMessage }}
     </div>
@@ -111,88 +152,8 @@ onMounted(loadGames)
     </div>
 
     <ContentCard>
-      <form class="grid gap-4">
-        <!-- ---------------------------------- Title --------------------------------- -->
-        <div>
-          <label for="title" class="text-text-primary mb-1.5 block text-sm font-medium"> Titel </label>
-          <input
-            id="title"
-            name="title"
-            type="text"
-            required
-            placeholder="T.ex. Hades II"
-            class="border-border-line bg-page-background text-text-primary focus:border-accent w-full rounded-lg border px-3.5 py-2 text-sm focus:outline-none"
-          />
-        </div>
-
-        <!-- -------------------------------- Developer ------------------------------- -->
-        <div>
-          <label for="developer" class="text-text-primary mb-1.5 block text-sm font-medium"> Utvecklare </label>
-          <input
-            id="developer"
-            name="developer"
-            type="text"
-            required
-            placeholder="T.ex. Supergiant Games"
-            class="border-border-line bg-page-background text-text-primary focus:border-accent w-full rounded-lg border px-3.5 py-2 text-sm focus:outline-none"
-          />
-        </div>
-
-        <!-- ------------------------------ Release year ------------------------------ -->
-        <div>
-          <label for="release_year" class="text-text-primary mb-1.5 block text-sm font-medium"> År </label>
-          <input
-            id="release_year"
-            name="release_year"
-            type="number"
-            min="1950"
-            max="2100"
-            required
-            placeholder="2024"
-            class="border-border-line bg-page-background text-text-primary focus:border-accent w-full rounded-lg border px-3.5 py-2 text-sm tabular-nums focus:outline-none"
-          />
-        </div>
-
-        <!-- -------------------------------- Available ------------------------------- -->
-        <fieldset>
-          <legend class="text-text-primary mb-1.5 block text-sm font-medium">Tillgängliga plattformar</legend>
-          <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-            <label
-              class="border-border-line bg-page-background hover:border-accent flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm"
-            >
-              <input type="checkbox" name="available" value="pc" class="accent-accent h-4 w-4 rounded" />
-              <span>PC</span>
-            </label>
-            <label
-              class="border-border-line bg-page-background hover:border-accent flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm"
-            >
-              <input type="checkbox" name="available" value="xbox" class="accent-accent h-4 w-4 rounded" />
-              <span>Xbox</span>
-            </label>
-            <label
-              class="border-border-line bg-page-background hover:border-accent flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm"
-            >
-              <input type="checkbox" name="available" value="ps" class="accent-accent h-4 w-4 rounded" />
-              <span>PlayStation</span>
-            </label>
-            <label
-              class="border-border-line bg-page-background hover:border-accent flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm"
-            >
-              <input type="checkbox" name="available" value="nintendo" class="accent-accent h-4 w-4 rounded" />
-              <span>Nintendo</span>
-            </label>
-          </div>
-        </fieldset>
-
-        <div class="flex justify-end gap-3 pt-2">
-          <button
-            type="submit"
-            class="bg-accent hover:bg-accent-hover cursor-pointer rounded-lg px-4 py-2 text-sm font-semibold text-slate-950"
-          >
-            Spara spel
-          </button>
-        </div>
-      </form>
+      <h2 class="mb-6">Lägg till spel</h2>
+      <GameForm @submit-game="createGame" />
     </ContentCard>
   </div>
 </template>
