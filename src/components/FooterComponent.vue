@@ -9,7 +9,7 @@ import ToggleThemeButton from './ToggleThemeButton.vue'
     >
       <li>Ludvig Rosenqvist</li>
       <li>2026</li>
-      <li>Laboration 1</li>
+      <li>Laboration 3</li>
       <li>
         <ToggleThemeButton></ToggleThemeButton>
       </li>

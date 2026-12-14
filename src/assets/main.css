@@ -40,7 +40,7 @@
   --color-footer-background: #542aa6;
   --color-border-line: rgba(255, 255, 255, 0.15);
 
-  --color-text-primary: #ffffff;
+  --color-text-primary: #0f172a;
   --color-text-secondary: rgba(255, 255, 255, 0.8);
 
   --color-brand-primary: #334155;
@@ -57,7 +57,7 @@
   --color-card-surface: #1a191e;
   --color-header-glass: rgba(19, 18, 21, 0.45);
   --color-footer-background: #1a191e;
-  --color-border-line: rgba(255, 255, 255, 0.12);
+  --color-border-line: rgba(255, 255, 255, 0.02);
 
   --color-text-primary: #f8fafc;
   --color-text-secondary: #94a3b8;
