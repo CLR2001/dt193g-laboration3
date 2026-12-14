@@ -24,7 +24,13 @@ export type UpdateGameInput = Partial<NewGameInput>
 const API_BASE_URL = 'https://dt193g-laboration2.clr-server.com'
 
 async function request<T = Game[]>(path: string, options?: RequestInit): Promise<APIResponse<T>> {
-  const response = await fetch(`${API_BASE_URL}${path}`, options)
+  const response = await fetch(`${API_BASE_URL}${path}`, {
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
+    ...options,
+  })
   const payload = (await response.json()) as APIResponse<T>
 
   if (!response.ok) {

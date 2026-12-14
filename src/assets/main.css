@@ -35,15 +35,17 @@
 
 @theme {
   --color-page-background: #f8fafc;
+  --color-page-background-alt: #53438f;
   --color-card-surface: #ffffff;
+  --color-table-row-alt: #f1f5f9;
+  --color-table-row-hover: #e2e8f0;
   --color-header-glass: rgba(15, 23, 42, 0.35);
-  --color-footer-background: #542aa6;
-  --color-border-line: rgba(255, 255, 255, 0.15);
+  --color-border-line: rgba(15, 23, 42, 0.12);
 
   --color-text-primary: #0f172a;
-  --color-text-secondary: rgba(255, 255, 255, 0.8);
+  --color-text-secondary: #475569;
 
-  --color-brand-primary: #334155;
+  --color-brand-primary: #542aa6;
   --color-brand-primary-hover: #1e293b;
 
   --color-accent: #34d399;
@@ -54,15 +56,17 @@
 
 [data-theme='dark'] {
   --color-page-background: #131215;
+  --color-page-background-alt: #131215;
   --color-card-surface: #1a191e;
+  --color-table-row-alt: #222027;
+  --color-table-row-hover: #2a2730;
   --color-header-glass: rgba(19, 18, 21, 0.45);
-  --color-footer-background: #1a191e;
-  --color-border-line: rgba(255, 255, 255, 0.02);
+  --color-border-line: rgba(255, 255, 255, 0.12);
 
   --color-text-primary: #f8fafc;
   --color-text-secondary: #94a3b8;
 
-  --color-brand-primary: #25242c;
+  --color-brand-primary: #1a191e;
   --color-brand-primary-hover: #32303b;
 
   --color-accent: #34d399;

@@ -1,11 +1,10 @@
 <script setup lang="ts">
 import ContentCard from '@/components/ContentCard.vue'
-import { gamesService } from '@/services/gamesService'
 </script>
 
 <template>
   <div
-    class="relative grid h-[min(70svh,1000px)] w-dvw grid-rows-[50%] place-items-center overflow-hidden px-4 sm:px-6 lg:px-8"
+    class="relative grid h-[min(70svh,800px)] w-dvw grid-rows-[50%] place-items-center overflow-hidden px-4 sm:px-6 lg:px-8"
   >
     <section class="row-2 h-full text-center">
       <h1 class="text-white">Spelkatalog</h1>
@@ -24,14 +23,16 @@ import { gamesService } from '@/services/gamesService'
     </picture>
   </div>
   <section class="m-auto max-w-[70ch] px-4 sm:px-6 lg:px-8">
-    <ContentCard>
-      <h2>Intro</h2>
+    <ContentCard class="my-10 grid gap-[1ch]">
+      <h2>Info</h2>
       <p>
-        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Atque, esse aliquid? Aliquid, ut porro quisquam
-        cupiditate corrupti, magni aspernatur doloremque laboriosam, quasi excepturi cum suscipit. Qui facilis est
-        ratione fugiat! Lorem ipsum dolor sit amet consectetur adipisicing elit.
+        Har ett stort intresse för spel överlag så en databas där jag kan lagra spel som jag tycker är intressanta lät
+        som något passande för denna uppgift.
       </p>
-      <button @click="">dfdsf</button>
+      <p>
+        Spelen i databasen innehåller information med titel, utvecklare, utvecklingsår och vilka plattformar spelet
+        finns tillgängligt på.
+      </p>
     </ContentCard>
   </section>
 </template>

@@ -3,7 +3,7 @@ import ToggleThemeButton from './ToggleThemeButton.vue'
 </script>
 
 <template>
-  <footer class="bg-footer-background">
+  <footer class="bg-brand-primary">
     <ul
       class="m-auto flex w-full max-w-300 flex-col items-center gap-8 py-8 text-white sm:flex-row sm:justify-around sm:gap-0"
     >
