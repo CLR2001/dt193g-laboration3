@@ -19,18 +19,11 @@ export interface APIResponse<T> {
 }
 
 export type NewGameInput = Omit<Game, '_id' | 'createdAt' | 'updatedAt'>
-export type UpdateGameInput = Partial<NewGameInput>
 
 const API_BASE_URL = 'https://dt193g-laboration2.clr-server.com'
 
 async function request<T = Game[]>(path: string, options?: RequestInit): Promise<APIResponse<T>> {
-  const response = await fetch(`${API_BASE_URL}${path}`, {
-    headers: {
-      'Content-Type': 'application/json',
-      ...options?.headers,
-    },
-    ...options,
-  })
+  const response = await fetch(`${API_BASE_URL}${path}`, options)
   const payload = (await response.json()) as APIResponse<T>
 
   if (!response.ok) {
@@ -44,11 +37,18 @@ async function request<T = Game[]>(path: string, options?: RequestInit): Promise
 export const gamesService = {
   getAll: () =>
     request('/games', {
+      headers: { 'Content-Type': 'application/json' },
       method: 'GET',
     }),
 
-  getGameByID: (id: string) =>
-    request<Game>(`/games/${id}`, {
-      method: 'GET',
-    }),
+  create: (input: NewGameInput) => {},
+
+  delete: (id: string) => {
+    if (!id.trim()) {
+      throw new Error('Ogiltigt spel-ID')
+    }
+    return request(`/games/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+    })
+  },
 }

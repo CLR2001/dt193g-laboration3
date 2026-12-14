@@ -7,7 +7,7 @@ import FooterComponent from './components/FooterComponent.vue'
 <template>
   <HeaderComponent />
 
-  <main class="min-w-0">
+  <main>
     <RouterView />
   </main>
 
