@@ -24,7 +24,7 @@ import ContentCard from '@/components/ContentCard.vue'
   </div>
   <section class="m-auto max-w-[70ch] px-4 sm:px-6 lg:px-8">
     <ContentCard class="my-10 grid gap-[1ch]">
-      <h2>Info</h2>
+      <h2>Inledning</h2>
       <p>
         Har ett stort intresse för spel överlag så en databas där jag kan lagra spel som jag tycker är intressanta lät
         som något passande för denna uppgift.

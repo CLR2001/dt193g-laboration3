@@ -2,8 +2,8 @@
 import NavLink from './NavLink.vue'
 
 const navItems = [
-  { label: 'Home', to: '/' },
-  { label: 'Games', to: '/games' },
+  { label: 'Start', to: '/' },
+  { label: 'Katalog', to: '/games' },
   { label: 'Info', to: '/info' },
 ]
 </script>
