@@ -52,7 +52,7 @@ Denna webbplats kan visa, skapa och ta bort spel mot ett backend-API. Formuläre
 
 ## ⬀ Länk till webbplats
 
-[Webbplats](<[https://.clr-server.com/](https://dt193g-laboration3.clr-server.com/)>)
+[Webbplats](https://dt193g-laboration3.clr-server.com/)
 
 ## ⬢ Utvecklare
 
